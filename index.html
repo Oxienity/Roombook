@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe Low-Fidelity - RoomBook System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Courier New', monospace;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 28px;
+            text-transform: uppercase;
+        }
+        
+        .subtitle {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .wireframe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .wireframe {
+            background: white;
+            border: 3px solid #333;
+            padding: 20px;
+            box-shadow: 5px 5px 0 rgba(0,0,0,0.1);
+        }
+        
+        .wireframe-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            text-align: center;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+        }
+        
+        .fr-reference {
+            font-size: 11px;
+            color: #666;
+            text-align: center;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        .screen {
+            border: 2px solid #333;
+            padding: 15px;
+            min-height: 400px;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 19px,
+                #f0f0f0 19px,
+                #f0f0f0 20px
+            );
+        }
+        
+        .element {
+            border: 2px solid #333;
+            padding: 10px;
+            margin: 10px 0;
+            background: white;
+            position: relative;
+        }
+        
+        .label {
+            font-size: 11px;
+            color: #666;
+            margin-top: 5px;
+            border-left: 3px solid #999;
+            padding-left: 8px;
+        }
+        
+        .input-field {
+            border: 2px solid #666;
+            padding: 8px;
+            margin: 5px 0;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 4px,
+                #ddd 4px,
+                #ddd 5px
+            );
+        }
+        
+        .button {
+            border: 2px solid #333;
+            padding: 10px 20px;
+            text-align: center;
+            background: #333;
+            color: white;
+            font-weight: bold;
+            margin: 5px;
+            display: inline-block;
+        }
+        
+        .card {
+            border: 2px solid #333;
+            padding: 12px;
+            margin: 8px 0;
+            background: #fafafa;
+        }
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        
+        .icon {
+            width: 30px;
+            height: 30px;
+            border: 2px solid #333;
+            display: inline-block;
+            text-align: center;
+            line-height: 26px;
+            font-weight: bold;
+        }
+        
+        .header {
+            border-bottom: 3px solid #333;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .status-indicator {
+            width: 15px;
+            height: 15px;
+            border: 2px solid #333;
+            display: inline-block;
+            margin-right: 5px;
+        }
+        
+        .green { background: #90EE90; }
+        .red { background: #FFB6C1; }
+        .yellow { background: #FFFFE0; }
+        
+        .annotation {
+            position: absolute;
+            right: -120px;
+            top: 0;
+            width: 100px;
+            font-size: 10px;
+            color: #999;
+            border-left: 2px dashed #999;
+            padding-left: 8px;
+        }
+        
+        .legend {
+            background: #fff3cd;
+            border: 2px solid #333;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .legend-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-decoration: underline;
+        }
+        
+        .legend-item {
+            margin: 5px 0;
+            font-size: 12px;
+        }
+
+        @media print {
+            .wireframe {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📐 WIREFRAME LOW-FIDELITY</h1>
+        <div class="subtitle">Sistem Peminjaman Ruangan Kampus (RoomBook)</div>
+        
+        <div class="legend">
+            <div class="legend-title">🔑 KETERANGAN SIMBOL:</div>
+            <div class="legend-item">▭ = Input Field / Text Box</div>
+            <div class="legend-item">▢ = Button / Tombol</div>
+            <div class="legend-item">□ = Card / Container</div>
+            <div class="legend-item">⬤ = Status Indicator (Hijau=Tersedia, Merah=Dipinjam, Kuning=Pending)</div>
+            <div class="legend-item">→ FR-XX = Referensi ke Functional Requirement</div>
+        </div>
+
+        <!-- WIREFRAME 1: LOGIN PAGE -->
+        <div class="wireframe-grid">
+            <div class="wireframe">
+                <div class="wireframe-title">1. LOGIN PAGE</div>
+                <div class="fr-reference">→ Referensi: FR-01.1, FR-01.2, FR-01.3</div>
+                
+                <div class="screen">
+                    <div style="text-align: center; margin: 30px 0;">
+                        <div class="icon" style="width: 60px; height: 60px; margin: 0 auto; line-height: 56px; font-size: 24px;">🏛️</div>
+                        <div style="margin: 15px 0; font-weight: bold; font-size: 16px;">ROOMBOOK</div>
+                        <div style="font-size: 12px; color: #666;">Sistem Peminjaman Ruangan Kampus</div>
+                    </div>
+                    
+                    <div class="element">
+                        <div class="input-field">NIM / NIP / Email</div>
+                        <div class="label">FR-01.1: Field identitas pengguna</div>
+                    </div>
+                    
+                    <div class="element">
+                        <div class="input-field">Password (min. 8 karakter)</div>
+                        <div class="label">FR-01.1: Field password dengan validasi</div>
+                    </div>
+                    
+                    <div style="margin: 15px 0;">
+                        <input type="checkbox" id="remember"> <label for="remember">Ingat saya</label>
+                        <div class="label">FR-01.1: Opsi remember me untuk kenyamanan user</div>
+                    </div>
+                    
+                    <div style="text-align: center;">
+                        <div class="button">LOGIN</div>
+                        <div class="label">FR-01.1: Tombol submit login - Posisi paling penting!</div>
+                    </div>
+                    
+                    <div style="text-align: center; margin: 15px 0;">
+                        <a href="#" style="font-size: 12px;">Lupa password?</a>
+                        <div class="label">FR-01.3: Link recovery password</div>
+                    </div>
+                    
+                    <div style="border-top: 2px dashed #999; padding-top: 15px; text-align: center;">
+                        <div class="button" style="background: white; color: #333;">LOGIN DENGAN SSO KAMPUS →</div>
+                        <div class="label">FR-01.2: Alternatif login dengan SSO</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WIREFRAME 2: DASHBOARD USER -->
+            <div class="wireframe">
+                <div class="wireframe-title">2. DASHBOARD USER (HOME)</div>
+                <div class="fr-reference">→ Referensi: FR-02.1, FR-02.2, FR-02.3</div>
+                
+                <div class="screen">
+                    <div class="header">
+                        <div>
+                            <span class="icon">🏛️</span>
+                            <strong>RoomBook</strong>
+                        </div>
+                        <div>
+                            <span class="icon">🔔</span>
+                            <span class="icon">👤</span>
+                        </div>
+                        <div class="label" style="position: absolute; top: 50px; right: 0;">FR-01.4: Icon notifikasi & profil</div>
+                    </div>
+                    
+                    <div style="margin: 15px 0;">
+                        <div style="font-weight: bold;">Selamat datang, Budi Santoso! 👋</div>
+                        <div style="font-size: 12px; color: #666;">Mahasiswa - Teknik Informatika</div>
+                        <div class="label">FR-01.4: Informasi user terautentikasi</div>
+                    </div>
+                    
+                    <div class="element">
+                        <div class="input-field">🔍 Cari ruangan, gedung, atau fasilitas...</div>
+                        <div class="label">FR-02.2: Search bar - POSISI PALING ATAS untuk akses cepat!</div>
+                    </div>
+                    
+                    <div class="grid-3" style="margin: 15px 0;">
+                        <div class="button" style="background: #333; color: white;">SEMUA</div>
+                        <div class="button" style="background: white; color: #333;">TERSEDIA</div>
+                        <div class="button" style="background: white; color: #333;">DIPINJAM</div>
+                        <div class="label">FR-02.3: Filter cepat berdasarkan status</div>
+                    </div>
+                    
+                    <div class="grid-2" style="margin: 15px 0;">
+                        <div class="input-field">🏢 Pilih Gedung ▼</div>
+                        <div class="input-field">📅 12/05/2024</div>
+                        <div class="label">FR-02.3: Filter gedung dan tanggal</div>
+                    </div>
+                    
+                    <div style="margin: 20px 0;">
+                        <div style="font-weight: bold; margin-bottom: 10px;">DAFTAR RUANGAN</div>
+                        <div class="label">FR-02.1: List ruangan tersedia</div>
+                        
+                        <div class="card">
+                            <div><span class="status-indicator green"></span><strong>R. A101</strong> - Gedung A</div>
+                            <div style="font-size: 11px; margin: 5px 0;">👥 Kapasitas: 30 orang</div>
+                            <div style="font-size: 11px;">⚡ Proyektor, AC, WiFi</div>
+                            <div style="font-size: 11px; margin: 5px 0;"><strong>Status: TERSEDIA</strong></div>
+                            <div class="button" style="width: 100%; margin-top: 8px;">PINJAM SEKARANG</div>
+                            <div class="label">FR-02.1: Kartu ruangan dengan info penting - status tersedia</div>
+                        </div>
+                        
+                        <div class="card">
+                            <div><span class="status-indicator red"></span><strong>R. B205</strong> - Gedung B</div>
+                            <div style="font-size: 11px; margin: 5px 0;">👥 Kapasitas: 50 orang</div>
+                            <div style="font-size: 11px;"><strong>Status: DIPINJAM</strong></div>
+                            <div style="font-size: 11px; color: #666;">Oleh: Andi (12 Mei, 08:00-10:00)</div>
+                            <div class="button" style="width: 100%; margin-top: 8px; background: #ddd; color: #666;">LIHAT DETAIL</div>
+                            <div class="label">FR-02.1: Kartu ruangan - status dipinjam dengan info peminjam</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WIREFRAME 3: DETAIL RUANGAN -->
+            <div class="wireframe">
+                <div class="wireframe-title">3. DETAIL RUANGAN</div>
+                <div class="fr-reference">→ Referensi: FR-02.4, FR-02.5</div>
+                
+                <div class="screen">
+                    <div class="header">
+                        <div>← Kembali</div>
+                        <div><strong>Detail Ruangan</strong></div>
+                        <div></div>
+                    </div>
+                    
+                    <div class="element" style="background: #f0f0f0; padding: 15px;">
+                        <div style="font-size: 18px; font-weight: bold;">R. A101</div>
+                        <div>Gedung A - Lantai 1</div>
+                        <div class="label">FR-02.4: Nama dan lokasi ruangan - INFO PALING PENTING!</div>
+                    </div>
+                    
+                    <div class="grid-2" style="margin: 15px 0;">
+                        <div>
+                            <div style="font-weight: bold;">👥 KAPASITAS</div>
+                            <div>30 orang</div>
+                        </div>
+                        <div>
+                            <div style="font-weight: bold;">📊 STATUS</div>
+                            <div><span class="status-indicator green"></span>TERSEDIA</div>
+                        </div>
+                        <div class="label">FR-02.4: Spesifikasi utama dalam grid</div>
+                    </div>
+                    
+                    <div style="margin: 15px 0;">
+                        <div style="font-weight: bold;">⚡ FASILITAS</div>
+                        <div style="margin-top: 5px;">
+                            <span class="button" style="font-size: 10px; padding: 5px 10px;">Proyektor</span>
+                            <span class="button" style="font-size: 10px; padding: 5px 10px;">AC</span>
+                            <span class="button" style="font-size: 10px; padding: 5px 10px;">WiFi</span>
+                        </div>
+                        <div class="label">FR-02.4: Daftar fasilitas dalam bentuk tag</div>
+                    </div>
+                    
+                    <div class="element">
+                        <div style="font-weight: bold; margin-bottom: 10px;">📅 KALENDER KETERSEDIAAN</div>
+                        <div style="border: 2px solid #333; height: 100px; padding: 10px; background: white;">
+                            <div style="font-size: 10px;">
+                                [Grid kalender menampilkan slot waktu]<br>
+                                🟢 = Tersedia | 🔴 = Terisi
+                            </div>
+                        </div>
+                        <div class="label">FR-02.5: Visual kalender untuk melihat ketersediaan</div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 20px;">
+                        <div class="button" style="width: 100%;">LANJUT KE FORM PEMINJAMAN →</div>
+                        <div class="label">FR-03.1: CTA button ke form booking</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WIREFRAME 4: FORM PEMINJAMAN -->
+            <div class="wireframe">
+                <div class="wireframe-title">4. FORM PEMINJAMAN RUANGAN</div>
+                <div class="fr-reference">→ Referensi: FR-03.1</div>
+                
+                <div class="screen">
+                    <div class="header">
+                        <div>← Kembali</div>
+                        <div><strong>Form Peminjaman</strong></div>
+                        <div></div>
+                    </div>
+                    
+                    <div style="background: #f0f0f0; padding: 10px; margin-bottom: 15px;">
+                        <strong>Ruangan: R. A101</strong> | Gedung A
+                        <div class="label">FR-03.1: Konfirmasi ruangan yang dipilih</div>
+                    </div>
+                    
+                    <div class="element">
+                        <div style="font-weight: bold; margin-bottom: 5px;">NAMA KEGIATAN *</div>
+                        <div class="input-field">Masukkan nama kegiatan...</div>
+                        <div class="label">FR-03.1: Field nama kegiatan (REQUIRED)</div>
+                    </div>
+                    
+                    <div class="element">
+                        <div style="font-weight: bold; margin-bottom: 5px;">DESKRIPSI KEGIATAN</div>
+                        <div class="input-field" style="height: 50px;">Jelaskan tujuan peminjaman...</div>
+                        <div class="label">FR-03.1: Field deskripsi (optional tapi recommended)</div>
+                    </div>
+                    
+                    <div class="grid-2">
+                        <div class="element">
+                            <div style="font-weight: bold; margin-bottom: 5px;">TANGGAL *</div>
+                            <div class="input-field">📅 12/05/2024</div>
+                            <div class="label">FR-03.1: Date picker (minimal H-1)</div>
+                        </div>
+                        <div class="element">
+                            <div style="font-weight: bold; margin-bottom: 5px;">JUMLAH PESERTA *</div>
+                            <div class="input-field">30 orang</div>
+                            <div class="label">FR-03.1: Validasi ≤ kapasitas ruangan</div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid-2">
+                        <div class="element">
+                            <div style="font-weight: bold; margin-bottom: 5px;">WAKTU MULAI *</div>
+                            <div class="input-field">🕒 08:00</div>
+                            <div class="label">FR-03.1: Time picker</div>
+                        </div>
+                        <div class="element">
+                            <div style="font-weight: bold; margin-bottom: 5px;">WAKTU SELESAI *</div>
+                            <div class="input-field">🕒 10:00</div>
+                            <div class="label">FR-03.1: Validasi max 4 jam</div>
+                        </div>
+                    </div>
+                    
+                    <div class="element">
+                        <div style="font-weight: bold; margin-bottom: 5px;">KONTAK PIC</div>
+                        <div class="input-field">0812-xxxx-xxxx</div>
+                        <div class="label">FR-03.1: Nomor telepon penanggung jawab</div>
+                    </div>
+                    
+                    <div style="margin: 20px 0; font-size: 11px; color: #666;">
+                        * = Field wajib diisi
+                    </div>
+                    
+                    <div class="grid-2">
+                        <div class="button" style="background: white; color: #333;">BATAL</div>
+                        <div class="button">AJUKAN PEMINJAMAN</div>
+                        <div class="label">FR-03.1: Tombol submit & cancel</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WIREFRAME 5: RIWAYAT PEMINJAMAN USER -->
+            <div class="wireframe">
+                <div class="wireframe-title">5. RIWAYAT PEMINJAMAN USER</div>
+                <div class="fr-reference">→ Referensi: FR-03.4</div>
+                
+                <div class="screen">
+                    <div class="header">
+                        <div>← Kembali</div>
+                        <div><strong>Riwayat Peminjaman</strong></div>
+                        <div></div>
+                    </div>
+                    
+                    <div class="grid-3" style="margin: 15px 0;">
+                        <div class="button" style="font-size: 11px;">SEMUA</div>
+                        <div class="button" style="font-size: 11px; background: white; color: #333;">PENDING</div>
+                        <div class="button" style="font-size: 11px; background: white; color: #333;">APPROVED</div>
+                        <div class="label">FR-03.4: Filter berdasarkan status booking</div>
+                    </div>
+                    
+                    <div style="font-weight: bold; margin: 15px 0;">DAFTAR PEMINJAMAN</div>
+                    
+                    <div class="card">
+                        <div><span class="status-indicator yellow"></span><strong>PENDING</strong></div>
+                        <div style="margin: 8px 0;">
+                            <strong>R. A101</strong> - Gedung A<br>
+                            <span style="font-size: 11px;">📅 12 Mei 2024 | 🕒 08:00-10:00</span><br>
+                            <span style="font-size: 11px;">📝 Seminar Tesis</span>
+                        </div>
+                        <div class="grid-2">
+                            <div class="button" style="font-size: 11px; background: white; color: #333;">EDIT</div>
+                            <div class="button" style="font-size: 11px; background: #ff6b6b; color: white;">BATALKAN</div>
+                        </div>
+                        <div class="label">FR-03.2, FR-03.3: Status pending - bisa edit/batalkan</div>
+                    </div>
+                    
+                    <div class="card">
+                        <div><span class="status-indicator green"></span><strong>DISETUJUI</strong></div>
+                        <div style="margin: 8px 0;">
+                            <strong>R. B205</strong> - Gedung B<br>
+                            <span style="font-size: 11px;">📅 15 Mei 2024 | 🕒 13:00-15:00</span><br>
+                            <span style="font-size: 11px;">📝 Workshop Data Science</span><br>
+                            <span style="font-size: 11px; color: green;">✓ Disetujui oleh Admin pada 10 Mei</span>
+                        </div>
+                        <div class="button" style="width: 100%; font-size: 11px;">LIHAT DETAIL</div>
+                        <div class="label">FR-03.4: Status approved - hanya bisa lihat detail</div>
+                    </div>
+                    
+                    <div class="card">
+                        <div><span class="status-indicator red"></span><strong>DITOLAK</strong></div>
+                        <div style="margin: 8px 0;">
+                            <strong>R. C303</strong> - Gedung C<br>
+                            <span style="font-size: 11px;">📅 18 Mei 2024 | 🕒 10:00-12:00</span><br>
+                            <span style="font-size: 11px;">📝 Rapat Organisasi</span><br>
+                            <span style="font-size: 11px; color: red;">✗ Alasan: Jadwal bentrok dengan acara kampus</span>
+                        </div>
+                        <div class="label">FR-03.4: Status rejected dengan alasan penolakan</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WIREFRAME 6: NOTIFIKASI -->
+            <div class="wireframe">
+                <div class="wireframe-title">6. PANEL NOTIFIKASI</div>
+                <div class="fr-reference">→ Referensi: FR-05.1</div>
+                
+                <div class="screen">
+                    <div class="header">
+                        <div><strong>Notifikasi</strong></div>
+                        <div style="font-size: 11px;">🔔 3 baru</div>
+                    </div>
+                    
+                    <div class="card" style="background: #e8f5e9;">
+                        <div style="font-weight: bold;">✅ Peminjaman Disetujui</div>
+                        <div style="font-size: 11px; margin: 5px 0;">
+                            Peminjaman R. A101 untuk Seminar Tesis telah disetujui oleh admin.
+                        </div>
+                        <div style="font-size: 10px; color: #666;">📅 2 jam yang lalu</div>
+                        <div class="button" style="margin-top: 8px; font-size: 11px;">LIHAT DETAIL</div>
+                        <div class="label">FR-05.1: Notifikasi approval (highlight hijau untuk perhatian)</div>
+                    </div>
+                    
+                    <div class="card">
+                        <div style="font-weight: bold;">⏰ Pengingat Kegiatan</div>
+                        <div style="font-size: 11px; margin: 5px 0;">
+                            Acara Anda di R. B205 dimulai besok jam 13:00. Jangan lupa persiapan!
+                        </div>
+                        <div style="font-size: 10px; color: #666;">📅 1 hari yang lalu</div>
+                        <div class="label">FR-05.1: Reminder H-1 kegiatan</div>
+                    </div>
+                    
+                    <div class="card" style="background: #ffebee;">
+                        <div style="font-weight: bold;">❌ Peminjaman Ditolak</div>
+                        <div style="font-size: 11px; margin: 5px 0;">
+                            Peminjaman R. C303 ditolak. Alasan: Jadwal bentrok dengan acara kampus.
+                        </div>
+                        <div style="font-size: 10px; color: #666;">📅 3 hari yang lalu</div>
+                        <div class="button" style="margin-top: 8px; font-size: 11px;">LIHAT DETAIL</div>
+                        <div class="label">FR-05.1: Notifikasi rejection (highlight merah untuk perhatian)</div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 15px;">
+                        <a href="#" style="font-size: 11px;">Tandai semua sudah dibaca</a>
+                        <div class="label">FR-05.1: Aksi mark all as read</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WIREFRAME 7: ADMIN DASHBOARD -->
+            <div class="wireframe">
+                <div class="wireframe-title">7. ADMIN DASHBOARD</div>
+                <div class="fr-reference">→ Referensi: FR-04.1, FR-04.2</div>
+                
+                <div class="screen">
+                    <div class="header">
+                        <div>
+                            <span class="icon">🏛️</span>
+                            <strong>RoomBook Admin</strong>
+                        </div>
+                        <div>
+                            <span class="icon">⚙️</span>
+                            <span class="icon">🚪</span>
+                        </div>
+                        <div class="label">FR-04.1: Header admin dengan icon settings & logout</div>
+                    </div>
+                    
+                    <div style="font-weight: bold; font-size: 16px; margin-bottom: 15px;">Dashboard Admin</div>
+                    
+                    <div class="grid-3">
+                        <div class="card" style="background: #fff3cd; text-align: center;">
+                            <div style="font-size: 24px; font-weight: bold;">5</div>
+                            <div style="font-size: 11px;">Menunggu Approval</div>
+                        </div>
+                        <div class="card" style="background: #d1ecf1; text-align: center;">
+                            <div style="font-size: 24px; font-weight: bold;">120</div>
+                            <div style="font-size: 11px;">Total Disetujui</div>
+                        </div>
+                        <div class="card" style="background: #d4edda; text-align: center;">
+                            <div style="font-size: 24px; font-weight: bold;">20</div>
+                            <div style="font-size: 11px;">Total Ruangan</div>
+                        </div>
+                        <div class="label">FR-04.1: Statistik dashboard - INFO PALING PENTING untuk admin!</div>
+                    </div>
+                    
+                    <div style="font-weight: bold; margin: 20px 0 10px 0;">🟡 PERMINTAAN MENUNGGU PERSETUJUAN</div>
+                    
+                    <div class="card">
+                        <div style="font-weight: bold;">📍 R. A101 - 12 Mei 2024</div>
+                        <div style="font-size: 11px; margin: 5px 0;">
+                            👤 Pemohon: <strong>Andi Pratama</strong> (NIM: 123456)<br>
+                            📝 Kegiatan: Seminar Tesis<br>
+                            👥 30 peserta | 🕒 08:00-10:00
+                        </div>
+                        <div class="grid-2">
+                            <div class="button" style="background: #28a745; color: white; font-size: 11px;">✓ SETUJUI</div>
+                            <div class="button" style="background: #dc3545; color: white; font-size: 11px;">✗ TOLAK</div>
+                        </div>
+                        <div class="button" style="margin-top: 5px; background: white; color: #333; font-size: 11px; width: 100%;">👁️ LIHAT DETAIL</div>
+                        <div class="label">FR-04.2: Kartu permintaan dengan aksi approve/reject - PRIORITAS TINGGI!</div>
+                    </div>
+                    
+                    <div class="card">
+                        <div style="font-weight: bold;">📍 R. B205 - 15 Mei 2024</div>
+                        <div style="font-size: 11px; margin: 5px 0;">
+                            👤 Pemohon: <strong>Budi Santoso</strong> (NIP: 987654)<br>
+                            📝 Kegiatan: Workshop Data Science<br>
+                            👥 50 peserta | 🕒 13:00-15:00
+                        </div>
+                        <div class="grid-2">
+                            <div class="button" style="background: #28a745; color: white; font-size: 11px;">✓ SETUJUI</div>
+                            <div class="button" style="background: #dc3545; color: white; font-size: 11px;">✗ TOLAK</div>
+                        </div>
+                        <div class="button" style="margin-top: 5px; background: white; color: #333; font-size: 11px; width: 100%;">👁️ LIHAT DETAIL</div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 20px;">
+                        <div class="button">+ TAMBAH RUANGAN BARU</div>
+                        <div class="label">FR-04.3: Tombol tambah ruangan</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WIREFRAME 8: DETAIL PERMINTAAN (ADMIN) -->
+            <div class="wireframe">
+                <div class="wireframe-title">8. DETAIL PERMINTAAN (ADMIN)</div>
+                <div class="fr-reference">→ Referensi: FR-04.2</div>
+                
+                <div class="screen">
+                    <div class="header">
+                        <div>← Kembali</div>
+                        <div><strong>Detail Permintaan</strong></div>
+                        <div></div>
+                    </div>
+                    
+                    <div class="element" style="background: #fff3cd;">
+                        <div style="font-weight: bold; margin-bottom: 5px;">⚠️ STATUS: MENUNGGU PERSETUJUAN</div>
+                        <div class="label">FR-04.2: Indikator status yang jelas</div>
+                    </div>
+                    
+                    <div class="element">
+                        <div style="font-weight: bold; margin-bottom: 8px;">👤 INFORMASI PEMOHON</div>
+                        <div style="font-size: 11px; line-height: 1.6;">
+                            Nama: <strong>Andi Pratama</strong><br>
+                            NIM: 123456<br>
+                            Prodi: Teknik Informatika<br>
+                            Email: andi@kampus.ac.id<br>
+                            No. HP: 0812-3456-7890
+                        </div>
+                        <div class="label">FR-04.2: Detail pemohon lengkap untuk verifikasi</div>
+                    </div>
+                    
+                    <div class="element">
+                        <div style="font-weight: bold; margin-bottom: 8px;">📋 DETAIL KEGIATAN</div>
+                        <div style="font-size: 11px; line-height: 1.6;">
+                            Nama Kegiatan: <strong>Seminar Tesis</strong><br>
+                            Deskripsi: Presentasi hasil penelitian tesis tentang Machine Learning<br>
+                            Ruangan: <strong>R. A101</strong> (Kapasitas: 30 orang)<br>
+                            Tanggal: <strong>12 Mei 2024</strong><br>
+                            Waktu: <strong>08:00 - 10:00</strong> (2 jam)<br>
+                            Jumlah Peserta: 30 orang<br>
+                            PIC: Andi Pratama (0812-3456-7890)
+                        </div>
+                        <div class="label">FR-04.2: Informasi kegiatan lengkap - PALING PENTING untuk keputusan!</div>
+                    </div>
+                    
+                    <div class="element">
+                        <div style="font-weight: bold; margin-bottom: 8px;">✅ VALIDASI OTOMATIS</div>
+                        <div style="font-size: 11px; line-height: 1.6;">
+                            ✓ Kapasitas ruangan mencukupi (30/30)<br>
+                            ✓ Ruangan tersedia pada waktu diminta<br>
+                            ✓ Waktu peminjaman valid (2 jam, max 4 jam)<br>
+                            ✓ Peminjaman H-1 sesuai aturan
+                        </div>
+                        <div class="label">FR-04.2: Sistem validasi otomatis membantu admin</div>
+                    </div>
+                    
+                    <div class="element">
+                        <div style="font-weight: bold; margin-bottom: 8px;">📝 KEPUTUSAN ADMIN</div>
+                        <div style="margin: 10px 0;">
+                            <input type="radio" name="decision" id="approve"> <label for="approve">✓ Setujui Peminjaman</label><br>
+                            <input type="radio" name="decision" id="reject"> <label for="reject">✗ Tolak Peminjaman</label>
+                        </div>
+                        <div style="font-size: 11px; margin-top: 10px;">
+                            <strong>Catatan/Alasan (Wajib jika tolak):</strong>
+                            <div class="input-field" style="height: 60px; margin-top: 5px;">Tuliskan alasan penolakan...</div>
+                        </div>
+                        <div class="label">FR-04.2: Form keputusan - wajib ada alasan jika tolak!</div>
+                    </div>
+                    
+                    <div class="grid-2">
+                        <div class="button" style="background: white; color: #333;">BATAL</div>
+                        <div class="button">KIRIM KEPUTUSAN</div>
+                        <div class="label">FR-04.2: Tombol submit keputusan</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WIREFRAME 9: FORM TAMBAH RUANGAN (ADMIN) -->
+            <div class="wireframe">
+                <div class="wireframe-title">9. FORM TAMBAH RUANGAN (ADMIN)</div>
+                <div class="fr-reference">→ Referensi: FR-04.3</div>
+                
+                <div class="screen">
+                    <div class="header">
+                        <div>← Kembali</div>
+                        <div><strong>Tambah Ruangan Baru</strong></div>
+                        <div></div>
+                    </div>
+                    
+                    <div class="element">
+                        <div style="font-weight: bold; margin-bottom: 5px;">NAMA RUANGAN *</div>
+                        <div class="input-field">Contoh: R. A101</div>
+                        <div class="label">FR-04.3: Field nama ruangan (REQUIRED)</div>
+                    </div>
+                    
+                    <div class="grid-2">
+                        <div class="element">
+                            <div style="font-weight: bold; margin-bottom: 5px;">GEDUNG *</div>
+                            <div class="input-field">Pilih Gedung ▼</div>
+                            <div class="label">FR-04.3: Dropdown gedung</div>
+                        </div>
+                        <div class="element">
+                            <div style="font-weight: bold; margin-bottom: 5px;">LANTAI *</div>
+                            <div class="input-field">1</div>
+                            <div class="label">FR-04.3: Field lantai</div>
+                        </div>
+                    </div>
+                    
+                    <div class="element">
+                        <div style="font-weight: bold; margin-bottom: 5px;">KAPASITAS (orang) *</div>
+                        <div class="input-field">30</div>
+                        <div class="label">FR-04.3: Field kapasitas - PENTING untuk validasi booking!</div>
+                    </div>
+                    
+                    <div class="element">
+                        <div style="font-weight: bold; margin-bottom: 5px;">FASILITAS</div>
+                        <div style="margin: 10px 0;">
+                            <input type="checkbox" id="f1"> <label for="f1">Proyektor</label><br>
+                            <input type="checkbox" id="f2"> <label for="f2">AC</label><br>
+                            <input type="checkbox" id="f3"> <label for="f3">WiFi</label><br>
+                            <input type="checkbox" id="f4"> <label for="f4">Smart Board</label><br>
+                            <input type="checkbox" id="f5"> <label for="f5">Sound System</label>
+                        </div>
+                        <div class="label">FR-04.3: Checklist fasilitas</div>
+                    </div>
+                    
+                    <div class="element">
+                        <div style="font-weight: bold; margin-bottom: 5px;">DESKRIPSI</div>
+                        <div class="input-field" style="height: 50px;">Deskripsi tambahan ruangan...</div>
+                        <div class="label">FR-04.3: Field deskripsi (optional)</div>
+                    </div>
+                    
+                    <div class="element">
+                        <div style="font-weight: bold; margin-bottom: 5px;">UPLOAD FOTO RUANGAN</div>
+                        <div class="button" style="background: white; color: #333;">📁 Pilih File</div>
+                        <div style="font-size: 10px; color: #666; margin-top: 5px;">Max. 5 foto, ukuran max 2MB per file</div>
+                        <div class="label">FR-04.3: Upload foto ruangan untuk preview user</div>
+                    </div>
+                    
+                    <div class="grid-2">
+                        <div class="button" style="background: white; color: #333;">BATAL</div>
+                        <div class="button">SIMPAN RUANGAN</div>
+                        <div class="label">FR-04.3: Tombol submit form</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WIREFRAME 10: MANAJEMEN RUANGAN (ADMIN) -->
+            <div class="wireframe">
+                <div class="wireframe-title">10. MANAJEMEN RUANGAN (ADMIN)</div>
+                <div class="fr-reference">→ Referensi: FR-04.3</div>
+                
+                <div class="screen">
+                    <div class="header">
+                        <div>
+                            <strong>Kelola Ruangan</strong>
+                        </div>
+                        <div class="button" style="font-size: 11px;">+ TAMBAH</div>
+                    </div>
+                    
+                    <div class="element">
+                        <div class="input-field">🔍 Cari ruangan...</div>
+                        <div class="label">FR-04.3: Search untuk filter ruangan</div>
+                    </div>
+                    
+                    <div class="grid-3" style="margin: 15px 0; font-size: 11px;">
+                        <div class="button">SEMUA (20)</div>
+                        <div class="button" style="background: white; color: #333;">AKTIF (18)</div>
+                        <div class="button" style="background: white; color: #333;">NONAKTIF (2)</div>
+                        <div class="label">FR-04.3: Filter status ruangan</div>
+                    </div>
+                    
+                    <div style="font-weight: bold; margin: 15px 0;">DAFTAR RUANGAN</div>
+                    
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: start;">
+                            <div>
+                                <div style="font-weight: bold;">R. A101</div>
+                                <div style="font-size: 11px;">Gedung A - Lantai 1</div>
+                                <div style="font-size: 11px;">👥 30 orang | ⚡ 3 fasilitas</div>
+                                <div style="font-size: 11px;"><span class="status-indicator green"></span>AKTIF</div>
+                            </div>
+                            <div>
+                                <div class="button" style="font-size: 10px; padding: 5px 10px;">✏️ EDIT</div>
+                            </div>
+                        </div>
+                        <div class="label">FR-04.3: Kartu ruangan dengan info ringkas & tombol edit</div>
+                    </div>
+                    
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: start;">
+                            <div>
+                                <div style="font-weight: bold;">R. B205</div>
+                                <div style="font-size: 11px;">Gedung B - Lantai 2</div>
+                                <div style="font-size: 11px;">👥 50 orang | ⚡ 4 fasilitas</div>
+                                <div style="font-size: 11px;"><span class="status-indicator red"></span>MAINTENANCE</div>
+                            </div>
+                            <div>
+                                <div class="button" style="font-size: 10px; padding: 5px 10px;">✏️ EDIT</div>
+                            </div>
+                        </div>
+                        <div class="label">FR-04.3: Ruangan dalam status maintenance (nonaktif)</div>
+                    </div>
+                    
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: start;">
+                            <div>
+                                <div style="font-weight: bold;">R. C303</div>
+                                <div style="font-size: 11px;">Gedung C - Lantai 3</div>
+                                <div style="font-size: 11px;">👥 40 orang | ⚡ 5 fasilitas</div>
+                                <div style="font-size: 11px;"><span class="status-indicator green"></span>AKTIF</div>
+                            </div>
+                            <div>
+                                <div class="button" style="font-size: 10px; padding: 5px 10px;">✏️ EDIT</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WIREFRAME 11: LAPORAN (ADMIN) -->
+            <div class="wireframe">
+                <div class="wireframe-title">11. LAPORAN ADMIN</div>
+                <div class="fr-reference">→ Referensi: FR-04.5</div>
+                
+                <div class="screen">
+                    <div class="header">
+                        <div>← Kembali</div>
+                        <div><strong>Laporan Penggunaan</strong></div>
+                        <div></div>
+                    </div>
+                    
+                    <div class="element">
+                        <div style="font-weight: bold; margin-bottom: 8px;">FILTER LAPORAN</div>
+                        <div class="grid-2">
+                            <div>
+                                <div style="font-size: 11px; margin-bottom: 3px;">Periode:</div>
+                                <div class="input-field">Pilih Periode ▼</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 11px; margin-bottom: 3px;">Gedung:</div>
+                                <div class="input-field">Semua Gedung ▼</div>
+                            </div>
+                        </div>
+                        <div class="label">FR-04.5: Filter untuk generate laporan sesuai kebutuhan</div>
+                    </div>
+                    
+                    <div class="button" style="width: 100%; margin: 15px 0;">GENERATE LAPORAN</div>
+                    
+                    <div class="element" style="background: #f9f9f9;">
+                        <div style="font-weight: bold; margin-bottom: 10px;">📊 STATISTIK PENGGUNAAN</div>
+                        <div style="border: 2px solid #333; height: 120px; padding: 10px; background: white;">
+                            [Grafik batang penggunaan ruangan]<br>
+                            <span style="font-size: 10px;">
+                            • Total Booking: 150<br>
+                            • Approved: 120<br>
+                            • Rejected: 30<br>
+                            • Avg. Duration: 2.5 jam
+                            </span>
+                        </div>
+                        <div class="label">FR-04.5: Visual statistik untuk insight cepat</div>
+                    </div>
+                    
+                    <div style="margin: 20px 0;">
+                        <div style="font-weight: bold; margin-bottom: 10px;">RUANGAN PALING SERING DIGUNAKAN</div>
+                        <div class="card">
+                            <div>🥇 <strong>R. A101</strong> - 45 kali peminjaman</div>
+                        </div>
+                        <div class="card">
+                            <div>🥈 <strong>R. B205</strong> - 38 kali peminjaman</div>
+                        </div>
+                        <div class="card">
+                            <div>🥉 <strong>R. C303</strong> - 32 kali peminjaman</div>
+                        </div>
+                        <div class="label">FR-04.5: Ranking ruangan berdasarkan frekuensi</div>
+                    </div>
+                    
+                    <div class="grid-2">
+                        <div class="button" style="background: white; color: #333;">📄 EXPORT PDF</div>
+                        <div class="button" style="background: white; color: #333;">📊 EXPORT EXCEL</div>
+                        <div class="label">FR-04.5: Export laporan untuk dokumentasi</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WIREFRAME 12: PROFIL USER -->
+            <div class="wireframe">
+                <div class="wireframe-title">12. HALAMAN PROFIL USER</div>
+                <div class="fr-reference">→ Referensi: FR-01.4</div>
+                
+                <div class="screen">
+                    <div class="header">
+                        <div>← Kembali</div>
+                        <div><strong>Profil Saya</strong></div>
+                        <div class="button" style="font-size: 11px;">EDIT</div>
+                    </div>
+                    
+                    <div style="text-align: center; margin: 20px 0;">
+                        <div style="width: 80px; height: 80px; border: 2px solid #333; border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; background: #f0f0f0;">
+                            👤
+                        </div>
+                        <div class="button" style="font-size: 10px; padding: 5px 10px; margin-top: 10px;">Ganti Foto</div>
+                        <div class="label">FR-01.4: Upload foto profil</div>
+                    </div>
+                    
+                    <div class="element">
+                        <div style="font-weight: bold; margin-bottom: 5px;">NAMA LENGKAP</div>
+                        <div class="input-field">Budi Santoso</div>
+                    </div>
+                    
+                    <div class="element">
+                        <div style="font-weight: bold; margin-bottom: 5px;">NIM / NIP</div>
+                        <div class="input-field">123456789</div>
+                        <div class="label">FR-01.4: Field readonly (tidak bisa diubah)</div>
+                    </div>
+                    
+                    <div class="element">
+                        <div style="font-weight: bold; margin-bottom: 5px;">EMAIL</div>
+                        <div class="input-field">budi.santoso@kampus.ac.id</div>
+                    </div>
+                    
+                    <div class="element">
+                        <div style="font-weight: bold; margin-bottom: 5px;">NO. HP</div>
+                        <div class="input-field">0812-3456-7890</div>
+                        <div class="label">FR-01.4: Field kontak - PENTING untuk notifikasi</div>
+                    </div>
+                    
+                    <div class="element">
+                        <div style="font-weight: bold; margin-bottom: 5px;">PRODI / DEPARTEMEN</div>
+                        <div class="input-field">Teknik Informatika</div>
+                    </div>
+                    
+                    <div style="margin: 20px 0; border-top: 2px dashed #999; padding-top: 15px;">
+                        <div style="font-weight: bold; margin-bottom: 10px;">PENGATURAN AKUN</div>
+                        <div class="button" style="background: white; color: #333; width: 100%; margin: 5px 0;">🔒 Ubah Password</div>
+                        <div class="button" style="background: white; color: #333; width: 100%; margin: 5px 0;">🔔 Pengaturan Notifikasi</div>
+                        <div class="label">FR-01.4: Menu settings tambahan</div>
+                    </div>
+                    
+                    <div class="grid-2">
+                        <div class="button" style="background: white; color: #333;">BATAL</div>
+                        <div class="button">SIMPAN PERUBAHAN</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SUMMARY SECTION -->
+        <div style="background: white; border: 3px solid #333; padding: 20px; margin-top: 30px;">
+            <h2 style="text-align: center; margin-bottom: 20px;">📋 RINGKASAN WIREFRAME & MAPPING FR</h2>
+            
+            <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+                <thead>
+                    <tr style="background: #333; color: white;">
+                        <th style="border: 2px solid #333; padding: 10px; text-align: left;">No.</th>
+                        <th style="border: 2px solid #333; padding: 10px; text-align: left;">Halaman Wireframe</th>
+                        <th style="border: 2px solid #333; padding: 10px; text-align: left;">Functional Requirement</th>
+                        <th style="border: 2px solid #333; padding: 10px; text-align: left;">Elemen Paling Penting</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="border: 2px solid #333; padding: 8px;">1</td>
+                        <td style="border: 2px solid #333; padding: 8px;"><strong>Login Page</strong></td>
+                        <td style="border: 2px solid #333; padding: 8px;">FR-01.1, FR-01.2, FR-01.3</td>
+                        <td style="border: 2px solid #333; padding: 8px;">Tombol LOGIN (center, prominent)</td>
+                    </tr>
+                    <tr>
+                        <td style="border: 2px solid #333; padding: 8px;">2</td>
+                        <td style="border: 2px solid #333; padding: 8px;"><strong>Dashboard User</strong></td>
+                        <td style="border: 2px solid #333; padding: 8px;">FR-02.1, FR-02.2, FR-02.3</td>
+                        <td style="border: 2px solid #333; padding: 8px;">Search Bar (top), Daftar Ruangan (center)</td>
+                    </tr>
+                    <tr>
+                        <td style="border: 2px solid #333; padding: 8px;">3</td>
+                        <td style="border: 2px solid #333; padding: 8px;"><strong>Detail Ruangan</strong></td>
+                        <td style="border: 2px solid #333; padding: 8px;">FR-02.4, FR-02.5</td>
+                        <td style="border: 2px solid #333; padding: 8px;">Nama Ruangan (top), Status Tersedia, CTA Button</td>
+                    </tr>
+                    <tr>
+                        <td style="border: 2px solid #333; padding: 8px;">4</td>
+                        <td style="border: 2px solid #333; padding: 8px;"><strong>Form Peminjaman</strong></td>
+                        <td style="border: 2px solid #333; padding: 8px;">FR-03.1</td>
+                        <td style="border: 2px solid #333; padding: 8px;">Konfirmasi Ruangan (top), Field Required (*), Submit Button</td>
+                    </tr>
+                    <tr>
+                        <td style="border: 2px solid #333; padding: 8px;">5</td>
+                        <td style="border: 2px solid #333; padding: 8px;"><strong>Riwayat Peminjaman</strong></td>
+                        <td style="border: 2px solid #333; padding: 8px;">FR-03.2, FR-03.3, FR-03.4</td>
+                        <td style="border: 2px solid #333; padding: 8px;">Status Indicator (color-coded), Action Buttons</td>
+                    </tr>
+                    <tr>
+                        <td style="border: 2px solid #333; padding: 8px;">6</td>
+                        <td style="border: 2px solid #333; padding: 8px;"><strong>Panel Notifikasi</strong></td>
+                        <td style="border: 2px solid #333; padding: 8px;">FR-05.1</td>
+                        <td style="border: 2px solid #333; padding: 8px;">Badge Unread Count, Color-coded Cards</td>
+                    </tr>
+                    <tr>
+                        <td style="border: 2px solid #333; padding: 8px;">7</td>
+                        <td style="border: 2px solid #333; padding: 8px;"><strong>Admin Dashboard</strong></td>
+                        <td style="border: 2px solid #333; padding: 8px;">FR-04.1, FR-04.2</td>
+                        <td style="border: 2px solid #333; padding: 8px;">Statistik Cards (top), Pending Requests List</td>
+                    </tr>
+                    <tr>
+                        <td style="border: 2px solid #333; padding: 8px;">8</td>
+                        <td style="border: 2px solid #333; padding: 8px;"><strong>Detail Permintaan Admin</strong></td>
+                        <td style="border: 2px solid #333; padding: 8px;">FR-04.2</td>
+                        <td style="border: 2px solid #333; padding: 8px;">Detail Kegiatan (center), Form Keputusan (bottom)</td>
+                    </tr>
+                    <tr>
+                        <td style="border: 2px solid #333; padding: 8px;">9</td>
+                        <td style="border: 2px solid #333; padding: 8px;"><strong>Form Tambah Ruangan</strong></td>
+                        <td style="border: 2px solid #333; padding: 8px;">FR-04.3</td>
+                        <td style="border: 2px solid #333; padding: 8px;">Field Kapasitas (critical untuk validasi)</td>
+                    </tr>
+                    <tr>
+                        <td style="border: 2px solid #333; padding: 8px;">10</td>
+                        <td style="border: 2px solid #333; padding: 8px;"><strong>Manajemen Ruangan</strong></td>
+                        <td style="border: 2px solid #333; padding: 8px;">FR-04.3</td>
+                        <td style="border: 2px solid #333; padding: 8px;">Kartu Ruangan dengan Status & Tombol Edit</td>
+                    </tr>
